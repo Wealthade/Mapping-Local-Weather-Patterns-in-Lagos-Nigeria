@@ -1,19 +1,15 @@
 # Mapping Local Weather Patterns in Lagos, Nigeria
 
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/lagos-weather-patterns/blob/main/notebooks/lagos_weather_patterns.ipynb)
-
 How much does the weather vary across Lagos? This project pulls 11 years of daily
 weather data for a grid of points covering the Lagos area, turns it into maps, and
 asks three questions: where is it warmer or wetter, how unusual was 2025, and does
 elevation matter?
 
-**[Explore the interactive map](https://YOUR_USERNAME.github.io/lagos-weather-patterns/)**
+**[Explore the interactive map](https://wealthade.github.io/Mapping-Local-Weather-Patterns-in-Lagos-Nigeria/)**
 (click any point for its elevation, temperature, rainfall and 2025 anomaly; switch to
 the satellite view or the climate-zone layer from the control in the corner).
 
-## Key findings
+## Findings
 
 - **Temperature varies little, but not randomly.** Mean temperature (2015-2024) ranges
   from about 26.3 °C to 27.1 °C across the area. The warmest spot is the southern coastal
@@ -66,43 +62,6 @@ the satellite view or the climate-zone layer from the control in the corner).
    seasonal range.
 7. **Interactive map:** built with [Folium](https://python-visualization.github.io/folium/).
 
-## Repository structure
-
-```
-lagos-weather-patterns/
-├── src/lagos_weather.py      # full pipeline as a runnable script
-├── notebooks/                # the original Colab notebook, with outputs
-├── data/daily_weather.csv    # downloaded daily data (cached so you needn't re-download)
-├── images/                   # figures used above
-├── docs/index.html           # interactive map (served by GitHub Pages)
-├── requirements.txt
-└── LICENSE
-```
-
-## Run it yourself
-
-```bash
-git clone https://github.com/YOUR_USERNAME/lagos-weather-patterns.git
-cd lagos-weather-patterns
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-python src/lagos_weather.py            # uses the cached data/daily_weather.csv
-python src/lagos_weather.py --refresh  # re-download everything from the API
-```
-
-This regenerates the figures in `images/` and the map in `docs/index.html`. A fresh
-download takes a few minutes because the script requests points in small batches to stay
-within the free API's rate limits.
-
-You can also use the notebook: click the **Open in Colab** badge at the top. The notebook
-is written for Colab (it uses `google.colab.files` to download results), so use the script
-for local runs.
-
-To change the area, edit `LAT_MIN`, `LAT_MAX`, `LON_MIN`, `LON_MAX`, `STEP` and the dates
-at the top of `src/lagos_weather.py`.
-
 ## Limitations
 
 - **Reanalysis, not weather stations.** Open-Meteo's historical data comes from gridded
@@ -116,7 +75,7 @@ at the top of `src/lagos_weather.py`.
   used for climate normals, so the 2025 "anomaly" is relative to a recent decade, not a
   long-term climate average.
 - **Clusters are exploratory.** The three zones differ by only a few tenths of a degree
-  and the choice of k = 3 was not validated (for example with silhouette scores).
+  and the choice of k = 3 was not validated.
 - **One year of anomaly.** A single warm year does not show a trend.
 
 ## Possible next steps
@@ -137,4 +96,4 @@ Code released under the [MIT License](LICENSE).
 
 ## Author
 
-**YOUR NAME** · [GitHub](https://github.com/YOUR_USERNAME) · [LinkedIn](https://www.linkedin.com/in/YOUR_PROFILE/)
+**Adebowale Adesola** · [GitHub](https://github.com/Wealthade)
